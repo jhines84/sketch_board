@@ -1,6 +1,6 @@
 # Sketch Board
 
-A free web app that teaches drawing with real objects, from a first straight line to a finished portrait. 31 lessons in 6 phases. No accounts, no tracking, works offline.
+A free web app that teaches drawing with real objects, starting with a crayon sun for a 4 year old and ending with a finished portrait. 46 lessons in 9 phases. No accounts, no tracking, works offline.
 
 ## Put it on GitHub Pages
 
@@ -9,6 +9,15 @@ A free web app that teaches drawing with real objects, from a first straight lin
 3. Go to **Settings > Pages**. Under **Branch**, pick `main` and `/ (root)`, then **Save**.
 4. After a minute or two the app is live at `https://jhines84.github.io/sketch_board/`.
 5. On a phone or tablet, open that link and choose **Add to Home Screen**.
+
+## How it grows with the artist
+
+- Each artist picks a starting place: new to drawing (phase 1), likes to draw (phase 2) or ready for real things (phase 4). Nothing is locked.
+- Every drawing earns 1 to 3 stars, based on how well the lines, shapes and shading match the lesson.
+- Help fades on its own: blue lines to trace, then dots to connect, then no guide. A hard day brings some help back.
+- Stars raise the artist's rank, and Pip the pencil gets something new to wear.
+- Home shows a short daily plan: a warm-up, something new, and an older drawing to try again.
+- The Progress tab shows four or five skills, first try next to latest try, and an award for each finished phase.
 
 ## Files
 
@@ -26,7 +35,7 @@ Progress and drawings stay in the browser on each device. Nothing is uploaded. C
 
 ## Add or change a lesson
 
-Lessons are plain data inside `index.html`. Search for `lesson({ id: 'apple'` to see a short one. Each step has a title (`t`), an instruction (`say`) and drawing operations (`d`) on a 1000 x 1000 sheet:
+Lessons are plain data inside `index.html`. Search for `lesson({ id: 'sun'` to see a short one for young kids (`kid: true` gives thick lines and crayons) or `lesson({ id: 'apple'` for a pencil one. Each step has a title (`t`), an instruction (`say`) and drawing operations (`d`) on a 1000 x 1000 sheet:
 
 - `C(...)` light construction lines
 - `O(width, ...)` outlines
