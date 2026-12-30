@@ -19,6 +19,10 @@ A free web app that teaches drawing with real objects, starting with a crayon su
 - Home shows a short daily plan: a warm-up, something new, and an older drawing to try again.
 - The Progress tab shows four or five skills, first try next to latest try, and an award for each finished phase.
 
+## Music
+
+The note button picks piano, music box, rain or off, and sets the volume. The app makes the music live in the browser, so there are no sound files or licenses, and it works offline. It starts on the first tap because browsers do not allow sound before that.
+
 ## Files
 
 | File | What it does |
