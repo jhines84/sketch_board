@@ -16,8 +16,11 @@ A free web app that teaches drawing with real objects, starting with a crayon su
 - Every drawing earns 1 to 3 stars, based on how well the lines, shapes and shading match the lesson.
 - Help fades on its own: blue lines to trace, then dots to connect, then no guide. A hard day brings some help back.
 - Stars raise the artist's rank, and Pip the pencil gets something new to wear.
-- Home shows a short daily plan: a warm-up, something new, and an older drawing to try again.
-- The Progress tab shows four or five skills, first try next to latest try, and an award for each finished phase.
+- Home shows a short daily plan: a one-minute skill game, something new, and an older drawing to redo.
+- **Skill games:** steady hand, lines and angles, shapes and sizes, light and dark, and drawing from memory. Each has 10 levels, and the difficulty adjusts to the artist during the game.
+- **Smart review:** finished drawings come back after 2 days, a week and a month, with less help each time.
+- **Checkpoints:** every four weeks the artist draws the same three things (a cup, their hand, a person) with no help and no score, and sees them side by side.
+- The Progress tab shows skill levels, checkpoints, first try next to latest try, and an award for each finished phase.
 
 ## Music
 
