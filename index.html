@@ -66,23 +66,41 @@ canvas{display:block}
 .pips{flex:1;display:flex;gap:4px}.pips i{flex:1;height:6px;background:var(--desk2)}.pips i.on{background:var(--np)}.pips i.now{background:var(--blue)}
 .head .title{flex:1;font-weight:700}
 .say{grid-area:say;display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:0 14px 8px;align-items:start;align-content:start}
-.say p{font-size:16px;line-height:1.33}.say .ref{grid-row:1/3;grid-column:2;width:96px;height:96px;position:relative}
-.say .ref canvas{width:100%;height:100%}.say.solo{grid-template-columns:1fr;align-content:start}
-.say .ref span{position:absolute;inset:auto 0 0 0;text-align:center;font-size:12px;font-weight:600;color:var(--blue);background:rgba(252,253,254,.85)}
+.say p{font-size:16px;line-height:1.33}
+.txt{min-width:0}.refbox{width:108px;height:108px}.ref{display:block;position:relative;width:100%;height:100%}.ref canvas{width:100%;height:100%}
+.ref span{position:absolute;inset:auto 0 0 0;display:flex;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;color:var(--blue);background:rgba(252,253,254,.85)}.ref span svg{width:12px;height:12px}
+.say.solo{grid-template-columns:1fr}
+.say.talk{grid-template-columns:1fr}.say.talk .refbox{display:none}
+.fb{display:grid;gap:4px;background:var(--sheet);border-left:4px solid var(--yellow);padding:8px 12px}.fb .linkb{min-height:36px;justify-self:start}
+.opts{grid-area:head;justify-self:end;align-self:center;margin-right:52px;display:flex;gap:10px;align-items:center}.watch{display:none}.more{display:none}
+.player:not(.paperonly) .pips{margin-right:112px}
+.switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px}.switch i{width:42px;height:26px;border-radius:13px;background:#a9bdc7;position:relative;transition:background .15s;flex:none}
+.switch i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;left:3px;top:3px;transition:transform .15s}.switch[aria-checked=true] i{background:var(--blue)}.switch[aria-checked=true] i::after{transform:translateX(16px)}
+.hint{position:absolute;left:8%;right:8%;top:50%;transform:translateY(-50%);text-align:center;font:500 clamp(18px,3.200vmin,28px)/1.3 var(--hand);color:var(--blue);pointer-events:none;background:rgba(252,253,254,.8);padding:6px}
+.hint.low{top:auto;bottom:2%;transform:none}
+[hidden]{display:none!important}
 .paper{grid-area:paper;position:relative;min-height:0;min-width:0;display:grid;place-items:center}
 .stack{position:relative;touch-action:none;cursor:crosshair}.stack canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .tools{grid-area:tools;display:flex;justify-content:center;gap:2px;padding:6px 4px 2px}
 .tool{flex:1;max-width:72px;display:grid;justify-items:center;gap:1px;padding:4px 0;border-radius:8px;font-size:13px;font-weight:600;color:var(--soft)}
-.tool svg{width:30px;height:24px}.tool[aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 2px var(--blue)}
+.tool svg{width:32px;height:30px}.tool[aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 2px var(--blue)}
 .nav{grid-area:nav;display:flex;gap:8px;padding:6px 12px 10px}.nav .btn{flex:1;padding:8px 10px}.nav .main{flex:1.5}
-.feedback{color:var(--blue)}.feedback b{color:var(--ink)}
 .flash{animation:fl .5s ease-out}@keyframes fl{from{opacity:0}}
+/* iPad upright: room for a bigger picture */
+@media (min-width:700px) and (max-aspect-ratio:1/1){.say.lesson .refbox{width:20vh;height:20vh}.say.lesson{gap:2px 22px;padding:4px 22px 12px}.say.lesson p{font-size:20px}.say.lesson h3{font-size:24px;margin-bottom:6px}.more{display:inline}.player:not(.paperonly) .pips{margin-right:160px}.tool{max-width:92px;font-size:15px}}
+/* sideways: panel on the left takes all the width the square paper leaves over, and the picture fills the panel */
 @media (min-aspect-ratio:1/1){
-  .draw{grid-template:"head paper" auto "say paper" 1fr "tools paper" auto "nav paper" auto / clamp(270px,32vw,400px) 1fr}
-  .say{grid-template-columns:1fr;align-content:start;overflow:auto;gap:8px}.say .ref{grid-row:auto;grid-column:1;width:min(200px,24vh);height:min(200px,24vh);margin-top:8px}
-  .paper{padding:10px}.tools{flex-wrap:wrap}.tool{flex:1 0 22%;max-width:none}
+  .draw{grid-template:"head paper" auto "say paper" minmax(0,1fr) "opts paper" auto "tools paper" auto "nav paper" auto / clamp(290px,max(34vw,100vw - 100dvh),480px) minmax(0,1fr)}
+  .paper{padding:10px}.tool{max-width:none}
+  .player .pips{margin-right:0!important}
+  .say.lesson{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-height:0;padding:2px 14px 8px}.say.lesson h3{font-size:22px;margin-bottom:4px}.say.lesson p{font-size:18px}
+  .say.lesson .refbox{display:grid;place-items:center;flex:1;min-height:0;width:100%;height:auto;container-type:size}
+  .say.lesson .ref{width:min(100cqw,100cqh - 4px);height:auto;aspect-ratio:1}.say.lesson .ref span{display:none}
+  .opts{grid-area:opts;justify-self:stretch;justify-content:space-between;margin:0;padding:0 14px 2px}.watch{display:inline-flex;min-height:44px;padding:6px 14px}.watch svg{width:16px;height:16px}.more{display:inline}
+  .say.solo p{font-size:21px}.say.solo h3{font-size:26px}
 }
-@media (max-height:480px) and (min-aspect-ratio:1/1){.say .ref{display:none}.say p{font-size:15px}.tool svg{height:16px}.nav .btn{min-height:42px}}
+/* phone sideways */
+@media (max-height:480px) and (min-aspect-ratio:1/1){.say.lesson{flex-direction:row}.say.lesson .txt{flex:1.4;overflow:auto}.say.lesson .refbox{flex:1}.say.lesson p{font-size:15px}.say.lesson h3{font-size:17px}.say.solo p{font-size:18px}.tool svg{height:20px}.nav .btn,.watch,.switch{min-height:38px}}
 @media (max-width:350px){.tool{font-size:11.5px}.say p{font-size:15px}}
 
 /* ---- finish, sketchbook, practice ---- */
@@ -345,8 +363,8 @@ class Demo {
   constructor(canvas) { this.cv = canvas; this.base = document.createElement('canvas'); this.id = 0; }
   stop() { this.id++; cancelAnimationFrame(this.raf); this.playing = false; }
   // under(ctx) paints whatever sits beneath the step
-  play(ops, st, { under, speed = 1, tip = true, done } = {}) {
-    this.stop(); const my = this.id, px = this.cv.width, ctx = this.cv.getContext('2d'), base = fit(this.base, px); this.playing = true;
+  play(ops, style, { under, speed = 1, tip = true, done } = {}) {
+    this.stop(); const my = this.id, px = this.cv.width, ctx = this.cv.getContext('2d'), base = fit(this.base, px); this.playing = true; const S = typeof style === 'function' ? style : () => style;
     if (under) under(base);
     const W = ops.map(o => o.k === 's' ? clamp(hatch(o).length * 1.1, 120, 1300) : o.pts ? clamp(ribbon(o).len * 1.15, 110, 1500) : 60);
     let total = W.reduce((a, b) => a + b, 0) || 1; const k = clamp(total, 700, 7000) / total / speed; W.forEach((w, i) => W[i] = w * k);
@@ -354,13 +372,13 @@ class Demo {
     const frame = now => {
       if (my !== this.id) return;
       while (i < ops.length && now - start >= W[i]) {
-        const o = ops[i]; if (o.k === 's') { setStyle(base, st); base.globalAlpha = st.s; drawHatch(base, o, hi, hatch(o).length); base.globalAlpha = 1; hi = 0; } else drawOp(base, o, st);
+        const o = ops[i], st = S(o); if (o.k === 's') { setStyle(base, st); base.globalAlpha = st.s; drawHatch(base, o, hi, hatch(o).length); base.globalAlpha = 1; hi = 0; } else drawOp(base, o, st);
         start += W[i]; i++;
       }
       let at = null;
-      if (i < ops.length && ops[i].k === 's') { const o = ops[i], h = hatch(o), to = Math.floor(h.length * clamp((now - start) / W[i], 0, 1)); setStyle(base, st); base.globalAlpha = st.s; drawHatch(base, o, hi, to); base.globalAlpha = 1; hi = to; if (h[to]) at = [h[to][2], h[to][3]]; }
+      if (i < ops.length && ops[i].k === 's') { const o = ops[i], st = S(o), h = hatch(o), to = Math.floor(h.length * clamp((now - start) / W[i], 0, 1)); setStyle(base, st); base.globalAlpha = st.s; drawHatch(base, o, hi, to); base.globalAlpha = 1; hi = to; if (h[to]) at = [h[to][2], h[to][3]]; }
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, px, px); ctx.drawImage(this.base, 0, 0); ctx.restore();
-      if (i < ops.length && ops[i].pts) { const o = ops[i], f = smooth((now - start) / W[i]) || .01; setStyle(ctx, st); ctx.globalAlpha = o.k === 'c' ? st.c : st.o; drawLine(ctx, o, f); ctx.globalAlpha = 1; at = o.pts[Math.min(o.pts.length - 1, Math.floor(o.pts.length * f))]; }
+      if (i < ops.length && ops[i].pts) { const o = ops[i], st = S(o), f = smooth((now - start) / W[i]) || .01; setStyle(ctx, st); ctx.globalAlpha = o.k === 'c' ? st.c : st.o; drawLine(ctx, o, f); ctx.globalAlpha = 1; at = o.pts[Math.min(o.pts.length - 1, Math.floor(o.pts.length * f))]; }
       if (at && tip) pencilTip(ctx, at[0], at[1]);
       if (i < ops.length) this.raf = requestAnimationFrame(frame); else { this.playing = false; done && done(); }
     };
@@ -1082,7 +1100,7 @@ function h(tag, a = {}, ...kids) {
 }
 const svg = d => h('span', { class: 'sv', style: 'display:contents', html: `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>` });
 const IC = {
-  back: '<path d="M15 5l-7 7 7 7"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', replay: '<path d="M4 12a8 8 0 108-8c-3 0-5 1.500-7 4M5 3v5h5"/>', speak: '<path d="M4 10v4h3l5 4V6l-5 4zM16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/>',
+  play: '<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>', back: '<path d="M15 5l-7 7 7 7"/>', close: '<path d="M6 6l12 12M18 6L6 18"/>', replay: '<path d="M4 12a8 8 0 108-8c-3 0-5 1.500-7 4M5 3v5h5"/>', speak: '<path d="M4 10v4h3l5 4V6l-5 4zM16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/>',
   lessons: '<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>', practice: '<circle cx="12" cy="12" r="8"/><path d="M4 12c3 3 13 3 16 0"/>', book: '<rect x="5" y="3" width="14" height="18"/><path d="M8 3v18M11 8h5"/>', person: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/>', trash: '<path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/>'
 };
 
@@ -1156,11 +1174,11 @@ function Cover(l) {
 
 /* ----- the drawing pad ----- */
 const TOOLS = {
-  light: { t: 'Light', w: 4.2, a: .28, i: '<path d="M3 17C9 3 13 21 21 7" stroke-width="1.300" opacity=".7"/>' },
-  dark: { t: 'Dark', w: 6.2, a: .62, i: '<path d="M3 17C9 3 13 21 21 7" stroke-width="3"/>' },
-  shade: { t: 'Shade', w: 44, a: .045, i: '<path d="M3 18L9 5M7 19l6-14M11 19l6-14M15 19l6-13" stroke-width="3" opacity=".6"/>' },
-  blend: { t: 'Blend', w: 46, a: .4, i: '<path d="M4 14c3-5 5 3 8-2s5 2 8-2" stroke-width="7" opacity=".3"/>' },
-  erase: { t: 'Erase', w: 40, a: 1, i: '<path d="M5 15l8-9 6 5-8 9H8zM9 11l6 5M4 20h16"/>' }
+  light: { t: 'Light', w: 4.2, a: .28, i: '<g transform="translate(8 19) rotate(38)" stroke-width="1.1"><path d="M-2.7-6h5.4v-11.5h-5.4z" fill="#fff"/><path d="M0 0L-2.7-6h5.4z" fill="#f1dcb8"/><path d="M0 0L-.9-2h1.8z" fill="#2b2f36"/></g><path d="M3 22.500c4-2 8 1 17-1" stroke-width="1" opacity=".55"/>' },
+  dark: { t: 'Dark', w: 6.2, a: .62, i: '<g transform="translate(8 19) rotate(38)" stroke-width="1.1"><path d="M-2.7-6h5.4v-11.5h-5.4z" fill="#f6c232"/><path d="M0 0L-2.7-6h5.4z" fill="#f1dcb8"/><path d="M0 0L-.9-2h1.8z" fill="#2b2f36"/></g><path d="M3 22.300c4-2 8 1 17-1" stroke-width="2.600"/>' },
+  shade: { t: 'Shade', w: 44, a: .045, i: '<path d="M3 22l3-5M7 22l3.500-6M11 22l3.500-6M15 22l3-5" stroke-width="2.600" opacity=".45"/><g transform="translate(6 17) rotate(62)" stroke-width="1.1"><path d="M-2.7-6h5.4v-11.5h-5.4z" fill="#6b7480"/><path d="M0 0L-2.7-6h5.4z" fill="#f1dcb8"/><path d="M0 0L-.9-2h1.8z" fill="#2b2f36"/></g>' },
+  blend: { t: 'Blend', w: 46, a: .4, i: '<path d="M3 20c3-3 5 1 8-1s5 1 9-1" stroke-width="6" opacity=".22"/><g transform="translate(8 18) rotate(40)" stroke-width="1.100"><path d="M0 0l-2.600-4v-9L0-17l2.600 4v9z" fill="#dfe6ea"/></g>' },
+  erase: { t: 'Erase', w: 40, a: 1, i: '<g transform="rotate(-38 12 12)" stroke-width="1.200"><rect x="4" y="7.500" width="16" height="8.500" rx="1.500" fill="#fff"/><path d="M4 9a1.500 1.500 0 011.500-1.500H11V16H5.500A1.500 1.500 0 014 14.500z" fill="#e58e9b"/></g>' }
 };
 class Pad {
   constructor(o = {}) {
@@ -1223,56 +1241,63 @@ function review(pad, l, step, mode, whole) {
   const ub = box(u); if (ub.n < 6) return { empty: true, notes: [['Nothing to check yet.', 'Draw this step first, then check again.']] };
   let map = p => p;
   if (mode === 'c') { const tb = box(targetInk(l, step)); const sx = ub.w / tb.w, sy = ub.h / tb.h; map = ([x, y]) => [ub.x0 + (x - tb.x0) * sx, ub.y0 + (y - tb.y0) * sy];
-    const r = sx / sy; if (r > 1.09) notes.push(['Too wide.', `Yours is about ${Math.round((r - 1) * 100)}% wider for its height than the picture.`]); else if (r < .92) notes.push(['Too tall.', `Yours is about ${Math.round((1 / r - 1) * 100)}% taller for its width than the picture.`]); else notes.push(['Good proportions.', 'Height and width match the picture closely.']); }
+    const r = sx / sy; if (r > 1.6 || r < .62) return { notes: [['Good start, keep going.', 'Once a little more is on the page, I can compare it with the picture.']], cov: 0 };
+    if (r > 1.09) notes.push(['A little wide.', `Yours is about ${Math.round((r - 1) * 100)}% wider for its height than the picture.`]); else if (r < .92) notes.push(['A little tall.', `Yours is about ${Math.round((1 / r - 1) * 100)}% taller for its width than the picture.`]); else notes.push(['Good proportions.', 'Height and width match the picture closely.']); }
   let cov = null;
   if (lines.length) { let hit = 0, n = 0; for (const o of lines) for (let i = 0; i < o.pts.length; i += 3) { const p = o.pts[i]; if (p[0] < 0 || p[0] > 1000 || p[1] < 0 || p[1] > 1000) continue; n++; const q = map([p[0] / 10, p[1] / 10]); if (near(q[0], q[1], mode === 'c' ? 3 : 2)) hit++; } cov = n ? hit / n : 1;
-    if (cov > .88) notes.push(['Lines are right on.', mode === 'c' ? 'Nearly every line sits where it should.' : 'You followed almost all of the guide.']); else if (cov > .6) notes.push(['Most lines are there.', `About ${Math.round((1 - cov) * 100)}% are missing or have drifted. Compare the edges with the picture.`]); else notes.push(['A lot is still missing.', 'Look for lines in the picture that you have not drawn, or ones that wandered.']); }
+    if (cov > .88) notes.push(['Lines are right on.', mode === 'c' ? 'Nearly every line sits where it should.' : 'You followed almost all of the guide.']); else if (cov > .6) notes.push(['Getting close.', `About ${Math.round((1 - cov) * 100)}% are missing or have drifted. Compare the edges with the picture.`]); else notes.push(['Good start, keep going.', 'Look for lines in the picture that you have not drawn yet, or ones that wandered.']); }
   if (shades.length) { const t = targetInk(l, step, shades), T = whole ? targetInk(l, step) : t; let ds = 0, dn = 0, ls = 0, ln2 = 0, du = 0, top = 0, bare = 0; for (let k = 0; k < 1e4; k++) if (t[k] >= 4 && T[k] > top) top = T[k]; const hi = top * .68, lo = Math.min(45, top * .3); for (let y = 0; y < 100; y++) for (let x = 0; x < 100; x++) { const v = T[y * 100 + x]; if (t[y * 100 + x] < 4) continue; const q = map([x, y]), a = clamp(Math.round(q[1]), 0, 99) * 100 + clamp(Math.round(q[0]), 0, 99); if (v > hi) { ds += u[a]; du += v; dn++; if (u[a] < 14) bare++; } else if (v < lo) { ls += u[a]; ln2++; } }
-    if (dn > 12) { const r = ds / du, b = bare / dn; if (b > .3 && r >= .35) notes.push(['Some shadow is still bare.', `About ${Math.round(b * 100)}% of the dark area has no tone yet.`]); else if (r < .35) notes.push(['Darks are too light.', 'Go over the darkest areas with several more layers.']); else if (r > 1.7) notes.push(['Darker than it needs to be.', 'Compare with the picture. The eraser can lift some tone back out.']); else if (r < .7) notes.push(['Push the darks further.', `They are about ${Math.round(r * 100)}% as dark as the picture. Add another layer.`]); else notes.push(['Strong darks.', 'Your shadows have real weight.']); }
+    if (dn > 12) { const r = ds / du, b = bare / dn; if (b > .3 && r >= .35) notes.push(['Some shadow is still bare.', `About ${Math.round(b * 100)}% of the dark area has no tone yet.`]); else if (r < .35) notes.push(['Go darker.', 'Go over the darkest areas with several more layers.']); else if (r > 1.7) notes.push(['Darker than it needs to be.', 'Compare with the picture. The eraser can lift some tone back out.']); else if (r < .7) notes.push(['Push the darks further.', `They are about ${Math.round(r * 100)}% as dark as the picture. Add another layer.`]); else notes.push(['Strong darks.', 'Your shadows have real weight.']); }
     if (ln2 > 20 && ls / ln2 > 95) notes.push(['The light areas got covered.', 'Use the eraser to lift some white back out.']); }
   if (!notes.length) notes.push(['Looks good.', 'Go on to the next step.']); return { notes, cov };
 }
-const noteEls = n => n.map(([a, b]) => h('span', {}, h('b', {}, a), ' ' + b + ' '));
 
 /* ----- lesson player. mode: t trace, c copy, p real paper ----- */
 async function Player(l, mode) {
-  const box0 = h('div', { class: 'paper' }), key = `d:${who}:${l.id}:${mode}`, demoOnly = mode === 'p'; let i = 0, alive = true;
-  const pad = new Pad({ start: () => { demo.stop(); settle(); } }); const demo = new Demo(pad.guide), refC = h('canvas'), refDemo = new Demo(refC); fit(refC, 300); if (demoOnly) pad.cv.style.display = 'none';
-  const pips = h('div', { class: 'pips', role: 'img' }), title = h('h3'), say = h('p'), ref = h('button', { class: 'ref sheet', 'aria-label': 'Show me this step', onclick: () => play(true) }, refC, h('span', {}, 'Show me')), sayBox = h('div', { class: 'say' + (demoOnly ? ' solo' : '') }, title, say, demoOnly ? null : ref);
+  const box0 = h('div', { class: 'paper' }), key = `d:${who}:${l.id}:${mode}`, demoOnly = mode === 'p', hint = h('p', { class: 'hint', hidden: true }); let i = 0, alive = true, aid = mode === 't', used = aid;
+  const pad = new Pad({ start: () => { demo.stop(); settle(); hint.hidden = true; } }); const demo = new Demo(pad.guide), refC = h('canvas'), refDemo = new Demo(refC); fit(refC, 720); if (demoOnly) pad.cv.style.display = 'none';
+  const pips = h('div', { class: 'pips', role: 'img' }), title = h('h3'), say = h('p'), fb = h('div', { class: 'fb', role: 'status', hidden: true }), ref = h('button', { class: 'ref sheet', 'aria-label': 'Watch this step', onclick: () => play(true) }, refC, h('span', {}, svg(IC.play), 'Watch')), sayBox = h('div', { class: 'say lesson' + (demoOnly ? ' solo' : '') }, h('div', { class: 'txt' }, title, say, fb), demoOnly ? null : h('div', { class: 'refbox' }, ref));
+  // the guide can be switched on or off at any time, whichever way the lesson was opened
+  const sw = h('button', { class: 'switch', role: 'switch', 'aria-checked': String(aid), onclick: () => { aid = !aid; used = used || aid; sw.setAttribute('aria-checked', String(aid)); demo.stop(); refDemo.stop(); hint.hidden = true; play(false); } }, h('i'), h('span', {}, 'Guide', h('span', { class: 'more' }, ' lines')));
+  const opts = demoOnly ? null : h('div', { class: 'opts' }, h('button', { class: 'btn watch', onclick: () => play(true) }, svg(IC.play), 'Watch it drawn'), sw);
   const bBack = h('button', { class: 'btn', onclick: () => step(i - 1) }, 'Back'), bMid = h('button', { class: 'btn', onclick: () => demoOnly ? play(true) : check() }, demoOnly ? 'Replay' : 'Check'), bNext = h('button', { class: 'btn main', onclick: () => i < l.steps.length - 1 ? step(i + 1) : finish() });
-  const tb = demoOnly ? null : toolbar(pad); pad.el.append(); box0.append(pad.el);
+  const tb = demoOnly ? null : toolbar(pad); if (!demoOnly) pad.el.append(hint); box0.append(pad.el);
   const talk = h('button', { class: 'icon', 'aria-label': 'Read this step aloud', onclick: () => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(l.steps[i].t + '. ' + l.steps[i].say); u.rate = .95; speechSynthesis.speak(u); } catch {} } }, svg(IC.speak));
-  show(h('div', { class: 'draw' }, h('div', { class: 'head' }, h('button', { class: 'icon', 'aria-label': 'Leave lesson', onclick: () => go('lesson/' + l.id) }, svg(IC.close)), pips, 'speechSynthesis' in window ? talk : null), sayBox, box0, tb, h('div', { class: 'nav' }, bBack, bMid, bNext)));
+  show(h('div', { class: 'draw player' + (demoOnly ? ' paperonly' : '') }, h('div', { class: 'head' }, h('button', { class: 'icon', 'aria-label': 'Leave lesson', onclick: () => go('lesson/' + l.id) }, svg(IC.close)), pips, 'speechSynthesis' in window ? talk : null), sayBox, opts, box0, tb, h('div', { class: 'nav' }, bBack, bMid, bNext)));
   // reserve room for the longest instruction so the paper never changes size between steps
-  const level = () => { sayBox.style.minHeight = ''; const keep = [title.textContent, [...say.childNodes]]; let m = 0; if (innerWidth < innerHeight) for (const s of l.steps) { title.textContent = s.t; say.textContent = s.say; m = Math.max(m, sayBox.offsetHeight); } title.textContent = keep[0]; say.replaceChildren(...keep[1]); sayBox.style.minHeight = m ? m + 'px' : ''; };
+  const level = () => { sayBox.style.minHeight = ''; closeFb(); const keep = [title.textContent, [...say.childNodes]]; let m = 0; if (innerWidth < innerHeight) for (const s of l.steps) { title.textContent = 'Step 1: ' + s.t; say.textContent = s.say; m = Math.max(m, sayBox.offsetHeight); } title.textContent = keep[0]; say.replaceChildren(...keep[1]); sayBox.style.minHeight = m ? m + 'px' : ''; };
+  function closeFb() { fb.hidden = true; title.hidden = say.hidden = false; sayBox.classList.remove('talk'); }
+  const tell = (notes, btn = 'Keep drawing') => { fb.replaceChildren(...notes.map(([a, b]) => h('p', {}, h('b', {}, a), ' ' + b)), h('button', { class: 'linkb', onclick: closeFb }, btn)); fb.hidden = false; title.hidden = say.hidden = true; sayBox.classList.add('talk'); };
   level(); addEventListener('resize', level);
   const off = watchSize(box0, pad);
-  const save = () => { if (!demoOnly && pad.dirty) { pad.dirty = false; return DB.set(key, { i, png: pad.cv.toDataURL() }); } };
+  const save = () => { if (!demoOnly && pad.dirty) { pad.dirty = false; return DB.set(key, { i, used, png: pad.cv.toDataURL() }); } };
   const hide = () => { if (document.hidden) save(); }; document.addEventListener('visibilitychange', hide);
   leave = () => { alive = false; demo.stop(); refDemo.stop(); off(); removeEventListener('resize', level); document.removeEventListener('visibilitychange', hide); save(); try { speechSynthesis.cancel(); } catch {} };
-  const under = x => { if (mode === 't') { x.globalAlpha = 1; for (let k = 0; k < i; k++) { const clean = l.steps.slice(k + 1, i + 1).some(s => s.clean); for (const o of l.steps[k].d) if (o.pts && !(o.k === 'c' && clean)) { setStyle(x, STYLE.guide); x.globalAlpha = .22; drawLine(x, o); x.globalAlpha = 1; } } } else if (demoOnly) { if (i) drawPrev(x); } };
+  const under = x => { if (aid) { x.globalAlpha = 1; for (let k = 0; k < i; k++) { const clean = l.steps.slice(k + 1, i + 1).some(s => s.clean); for (const o of l.steps[k].d) if (o.pts && !(o.k === 'c' && clean)) { setStyle(x, STYLE.guide); x.globalAlpha = .22; drawLine(x, o); x.globalAlpha = 1; } } } else if (demoOnly) { if (i) drawPrev(x); } };
   const drawPrev = x => { const s = l.steps[i].clean; for (let k = 0; k < i; k++) { const cl = s || l.steps.slice(k + 1, i).some(z => z.clean); for (const o of l.steps[k].d) if (o.pts || o.k === 's') drawOp(x, o, STYLE.ink, o.k === 'c' ? (cl ? .14 : 1) : 1); } };
-  const settle = () => { const x = fit(pad.guide, 1200); if (mode === 'c') return; under(x); for (const o of l.steps[i].d) drawOp(x, o, demoOnly ? STYLE.now : STYLE.guide); };
-  const drawRef = () => { const x = fit(refC, 300); drawLesson(x, l, i, { labels: false }); };
+  const settle = () => { const x = fit(pad.guide, 1200); if (!aid && !demoOnly) return; under(x); for (const o of l.steps[i].d) drawOp(x, o, demoOnly ? STYLE.now : STYLE.guide); };
+  const newInk = o => o.k === 's' ? STYLE.ink : STYLE.now; // in the picture, blue marks are the ones to add now
+  const bold = l.steps.map(() => null), refOps = () => bold[i] || (bold[i] = l.steps[i].d.map(o => o.pts ? { ...o, w: o.w * (innerWidth > 700 ? 1.6 : 2.4), _r: null } : o));
+  const drawRef = () => { const x = fit(refC, 720); if (i) drawPrev(x); for (const o of refOps()) if (o.k !== 't' || innerWidth > 700) drawOp(x, o, newInk(o)); };
   function play(big) {
     const ops = l.steps[i].d; settle(); drawRef(); if (reduced && !big) return;
-    if (mode === 'c') { if (big) demo.play(ops, STYLE.guide, { under: x => { x.globalAlpha = 1; for (let k = 0; k < i; k++) for (const o of l.steps[k].d) if (o.pts && o.k === 'o') { setStyle(x, STYLE.guide); x.globalAlpha = .25; drawLine(x, o); x.globalAlpha = 1; } }, done: () => { const id = demo.id; setTimeout(() => { if (alive && id === demo.id) settle(); }, 1400); } }); else refDemo.play(ops, STYLE.ink, { tip: false, under: x => { if (i) drawPrev(x); }, done: drawRef }); }
+    if (!aid && !demoOnly) { if (big) demo.play(ops, STYLE.guide, { under: x => { x.globalAlpha = 1; for (let k = 0; k < i; k++) for (const o of l.steps[k].d) if (o.pts && o.k === 'o') { setStyle(x, STYLE.guide); x.globalAlpha = .25; drawLine(x, o); x.globalAlpha = 1; } }, done: () => { const id = demo.id; setTimeout(() => { if (alive && id === demo.id) settle(); }, 1400); } }); else refDemo.play(refOps(), newInk, { tip: false, under: x => { if (i) drawPrev(x); }, done: drawRef }); }
     else demo.play(ops, demoOnly ? STYLE.now : STYLE.guide, { under, done: settle });
   }
   function step(n) {
-    if (n < 0) return; const was = i; i = n; const s = l.steps[i]; title.textContent = s.t; say.className = ''; say.textContent = s.say; pips.replaceChildren(...l.steps.map((_, k) => h('i', { class: k < i ? 'on' : k === i ? 'now' : '' }))); pips.setAttribute('aria-label', `Step ${i + 1} of ${l.steps.length}`);
+    if (n < 0) return; const was = i; i = n; const s = l.steps[i]; closeFb(); if (i) hint.hidden = true; title.textContent = `Step ${i + 1}: ${s.t}`; say.textContent = s.say; pips.replaceChildren(...l.steps.map((_, k) => h('i', { class: k < i ? 'on' : k === i ? 'now' : '' }))); pips.setAttribute('aria-label', `Step ${i + 1} of ${l.steps.length}`);
     bBack.disabled = !i; bNext.textContent = i < l.steps.length - 1 ? 'Next step' : 'Finish'; sayBox.classList.remove('flash'); void sayBox.offsetWidth; sayBox.classList.add('flash');
     if (tb) { const k = s.d.filter(o => o.k !== 't' && o.k !== 'd'), sh = k.filter(o => o.k === 's').length; tb.pick(k.every(o => o.k === 'c') ? 'light' : sh > k.length / 2 || (sh && !k.some(o => o.k === 'o')) ? 'shade' : 'dark'); }
     play(false); if (was !== i) save();
   }
-  function check() { const r = review(pad, l, i, mode); say.className = 'feedback flash'; say.replaceChildren(...noteEls(r.notes)); }
+  function check() { tell(review(pad, l, i, mode).notes); }
   async function finish() {
     if (demoOnly) { mark(l.id, 'c'); return go(`done/${l.id}/p`); }
-    if (pad.blank()) { say.className = 'feedback flash'; say.replaceChildren(h('b', {}, 'Your page is empty. '), 'Go back a step and draw, or press the X to leave.'); return; }
-    const r = review(pad, l, l.steps.length - 1, mode, true); mark(l.id, mode); const pic = pad.picture(), id = `s:${who}:${Date.now()}`; pad.dirty = false; await DB.set(id, { img: pic, lesson: l.id, how: mode, at: Date.now() }); await DB.del(key); Done.data = { l, mode, pic, notes: r.notes }; go(`done/${l.id}/${mode}`);
+    if (pad.blank()) { tell([['Your page is empty.', 'Go back and draw, or press the X to leave.']], 'OK'); return; }
+    const r = review(pad, l, l.steps.length - 1, mode, true), how = used ? 't' : 'c'; mark(l.id, how); const pic = pad.picture(), id = `s:${who}:${Date.now()}`; pad.dirty = false; await DB.set(id, { img: pic, lesson: l.id, how, at: Date.now() }); await DB.del(key); Done.data = { l, mode: how, pic, notes: r.notes }; go(`done/${l.id}/${how}`);
   }
   const d = demoOnly ? null : await DB.get(key); if (!alive) return;
-  if (d && d.png) { const im = new Image(); im.onload = () => { if (alive) pad.put(im); }; im.src = d.png; step(Math.min(d.i, l.steps.length - 1)); } else step(0);
+  if (d && d.png) { used = used || !!d.used; const im = new Image(); im.onload = () => { if (alive) pad.put(im); }; im.src = d.png; step(Math.min(d.i, l.steps.length - 1)); } else { step(0); hint.textContent = aid ? 'Trace the blue lines' : 'Draw the blue part of the picture here'; hint.classList.toggle('low', aid); hint.hidden = demoOnly; }
 }
 
 function Done(l, mode) {
