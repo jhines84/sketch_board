@@ -35,7 +35,7 @@ canvas{display:block}
 .who svg{width:20px;height:20px}
 .hero{display:grid;gap:18px;margin-bottom:34px}
 .hero .sheet{aspect-ratio:1;width:100%;max-width:440px;margin:0 auto}
-.hero canvas,.fill{width:100%;height:100%}
+.hero canvas,.fill{display:block;width:100%;height:100%}
 .hero .words{display:grid;gap:10px;align-content:center;justify-items:start}
 .hero .btn{margin-top:4px}
 .stages{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0 0 26px;padding:12px 0;border-block:1.5px solid var(--line)}
@@ -43,7 +43,7 @@ canvas{display:block}
 .dot{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1.6px #7fa3b4;flex:none}.dot.t.on{background:var(--np);box-shadow:none}.dot.c.on{background:var(--ink);box-shadow:none}.dot.r.on{background:var(--pink);box-shadow:none}
 .phase{margin-bottom:38px}
 .phase header{display:grid;grid-template-columns:58px 1fr;gap:4px 14px;align-items:center;margin-bottom:14px}
-.phase header canvas{width:58px;height:58px}
+.phase header canvas,.phase header img{width:58px;height:58px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
 .card{display:block;width:100%;align-self:start}.card .sheet{aspect-ratio:1;width:100%}.card b{display:block;margin-top:8px;font-weight:600;font-size:15px;line-height:1.2}
 .dots{display:flex;gap:5px;margin-top:6px}
@@ -368,9 +368,11 @@ class Demo {
     if (under) under(base);
     const W = ops.map(o => o.k === 's' ? clamp(hatch(o).length * 1.1, 120, 1300) : o.pts ? clamp(ribbon(o).len * 1.15, 110, 1500) : 60);
     let total = W.reduce((a, b) => a + b, 0) || 1; const k = clamp(total, 700, 7000) / total / speed; W.forEach((w, i) => W[i] = w * k);
-    let i = 0, start = performance.now(), hi = 0;
+    let i = 0, start = performance.now(), hi = 0, last = start;
     const frame = now => {
       if (my !== this.id) return;
+      if (this.paused) { start += now - last; last = now; this.raf = requestAnimationFrame(frame); return; }
+      last = now;
       while (i < ops.length && now - start >= W[i]) {
         const o = ops[i], st = S(o); if (o.k === 's') { setStyle(base, st); base.globalAlpha = st.s; drawHatch(base, o, hi, hatch(o).length); base.globalAlpha = 1; hi = 0; } else drawOp(base, o, st);
         start += W[i]; i++;
@@ -1130,10 +1132,12 @@ const queue = []; let busy = false;
 function pump() { if (busy) return; const j = queue.shift(); if (!j) return; busy = true; setTimeout(() => { if (j.c.isConnected) j.f(); busy = false; pump(); }, 0); }
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.target._paint) { queue.push({ c: e.target, f: e.target._paint }); e.target._paint = null; seen.unobserve(e.target); pump(); } }), { rootMargin: '300px' });
 function lazy(cls, paint) { const c = h('canvas', { class: cls, 'aria-hidden': 'true' }); c._paint = () => paint(c); seen.observe(c); return c; }
-const thumb = (l, step = l.steps.length - 1) => lazy('fill', c => drawLesson(fit(c, 420), l, step, { labels: false }));
+// ready-made pictures from the thumbs folder; if one is missing, draw it on the spot instead
+function image(name, cls, paint) { const im = h('img', { class: cls, alt: '', decoding: 'async', draggable: 'false', onerror: () => im.replaceWith(lazy(cls, paint)) }); im.src = `thumbs/${name}.webp`; return im; }
+const thumb = l => image(l.id, 'fill', c => drawLesson(fit(c, 420), l, l.steps.length - 1, { labels: false }));
 
 /* ----- screens ----- */
-let leave = null;
+let leave = null, homeY = 0;
 function show(node) { if (leave) { leave(); leave = null; } $app.replaceChildren(node); window.scrollTo(0, 0); }
 const go = p => { location.hash = '#/' + p; };
 const dots = p => h('div', { class: 'dots', role: 'img', 'aria-label': `${p?.t ? 'Traced. ' : ''}${p?.c ? 'Copied. ' : ''}${p?.r ? 'Drawn from life.' : ''}` || 'Not started' }, ['t', 'c', 'r'].map(k => h('i', { class: `dot ${k} ${p && p[k] ? 'on' : ''}` })));
@@ -1142,7 +1146,7 @@ const page = (tab, ...k) => h('div', {}, h('main', { class: 'page' }, ...k), tab
 const bar = (title, to) => h('div', { class: 'top' }, h('div', { style: 'display:flex;align-items:center;gap:4px;margin-left:-10px' }, h('button', { class: 'icon', 'aria-label': 'Back', onclick: () => go(to) }, svg(IC.back)), h('h2', {}, title)));
 
 function Home() {
-  const p = progress(), n = nextLesson(), started = Object.keys(p).length, hc = h('canvas', { 'aria-hidden': 'true' }), demo = new Demo(hc);
+  const p = progress(), n = nextLesson(), started = Object.keys(p).length, hc = h('canvas', { 'aria-hidden': 'true' }), demo = new Demo(hc); let eye = null;
   show(page('',
     h('div', { class: 'top' }, h('h1', {}, APP), h('button', { class: 'who', onclick: artistDialog }, artists.find(a => a.id === who).name, svg(IC.person))),
     h('section', { class: 'hero' }, h('div', { class: 'sheet' }, hc),
@@ -1151,20 +1155,22 @@ function Home() {
         h('p', { class: 'soft' }, `Phase ${n.phase}, about ${n.mins} minutes`), h('button', { class: 'btn main', onclick: () => go('lesson/' + n.id) }, started ? 'Open lesson' : 'Start with lesson one'))),
     h('div', { class: 'stages small' }, h('b', {}, 'Every lesson has three stages:'), h('span', {}, h('i', { class: 'dot t on' }), 'trace it'), h('span', {}, h('i', { class: 'dot c on' }), 'copy it by eye'), h('span', {}, h('i', { class: 'dot r on' }), 'draw the real one')),
     PHASES.map(ph => h('section', { class: 'phase' },
-      h('header', {}, lazy('', c => { const x = fit(c, 174); const r = rect(40, 40, 960, 960), o = S(r, lin(40, 40, 960, 960, ph.tone * .75, Math.min(1, ph.tone * 1.1)), { gap: 42, w: 40, ang: 58 })[0]; drawOp(x, o, STYLE.ink); }), h('div', {}, h('h2', {}, `Phase ${ph.n}: ${ph.name}`), h('p', { class: 'soft small' }, ph.goal))),
+      h('header', {}, image('phase' + ph.n, '', c => { const x = fit(c, 174); const r = rect(40, 40, 960, 960), o = S(r, lin(40, 40, 960, 960, ph.tone * .75, Math.min(1, ph.tone * 1.1)), { gap: 42, w: 40, ang: 58 })[0]; drawOp(x, o, STYLE.ink); }), h('div', {}, h('h2', {}, `Phase ${ph.n}: ${ph.name}`), h('p', { class: 'soft small' }, ph.goal))),
       h('div', { class: 'grid' }, LESSONS.filter(l => l.phase === ph.n).map(l => h('button', { class: 'card', onclick: () => go('lesson/' + l.id) }, h('div', { class: 'sheet' }, thumb(l)), h('b', {}, l.title), dots(p[l.id])))))),
     h('p', { class: 'foot soft small' }, 'Go in order or jump around. Nothing is locked, and nothing you draw leaves this device.')));
   const px = 880, pic = started ? n : byId('mug-light'); fit(hc, px); const last = pic.steps.length - 1, final = () => drawLesson(fit(hc, px), pic, last, { labels: false });
   if (reduced) final(); else {
     const ops = pic.steps.flatMap(s => s.d.filter(o => o.pts || o.k === 's'));
-    demo.play(ops.filter(o => o.k !== 'c'), STYLE.ink, { speed: 1, done: final });
+    demo.play(ops.filter(o => o.k !== 'c'), STYLE.ink, { speed: 1 });
+    eye = new IntersectionObserver(([e]) => { demo.paused = !e.isIntersecting; }); eye.observe(hc); // rest while the picture is scrolled out of sight
   }
-  leave = () => demo.stop();
+  window.scrollTo(0, homeY); // come back to the same spot in the list
+  leave = () => { homeY = window.scrollY; demo.stop(); if (eye) eye.disconnect(); };
 }
 
 function Cover(l) {
   const p = progress()[l.id] || {}, i = LESSONS.indexOf(l), way = (k, t, d, ...a) => h('div', { class: 'way' }, h('i', { class: `dot ${k} ${p[k] ? 'on' : ''}`, role: 'img', 'aria-label': p[k] ? 'Done' : 'Not done yet' }), h('div', {}, h('h3', {}, t), h('p', { class: 'small soft' }, d)), h('div', { class: 'acts' }, ...a));
-  show(page(null, bar(l.title, ''), h('div', { class: 'cover' }, h('div', { class: 'sheet' }, (() => { const c = h('canvas', { class: 'fill', role: 'img', 'aria-label': 'Finished drawing: ' + l.title }); requestAnimationFrame(() => drawLesson(fit(c, 1040), l, l.steps.length - 1, { labels: false })); return c; })()),
+  show(page(null, bar(l.title, ''), h('div', { class: 'cover' }, h('div', { class: 'sheet' }, (() => { const c = h('canvas', { class: 'fill', role: 'img', 'aria-label': 'Finished drawing: ' + l.title, style: `background:url(thumbs/${l.id}.webp) center/100% 100%` }); setTimeout(() => { if (!c.isConnected) return; drawLesson(fit(c, 1040), l, l.steps.length - 1, { labels: false }); c.style.background = ''; }, 120); return c; })()),
     h('div', { class: 'words' }, h('p', {}, l.intro), h('p', { class: 'soft' }, `Skill: ${l.skill.toLowerCase()}. ${l.steps.length} steps, about ${l.mins} minutes.`),
       h('div', {}, way('t', 'Trace it', 'Blue guide lines sit under your pencil. Learn the order of the steps.', h('button', { class: 'btn' + (p.t ? '' : ' main'), onclick: () => go(`draw/${l.id}/t`) }, 'Trace on screen')),
         way('c', 'Copy it', 'No guide. Look at the picture, look at your page, and judge by eye.', h('button', { class: 'btn' + (p.t && !p.c ? ' main' : ''), onclick: () => go(`draw/${l.id}/c`) }, 'Copy on screen'), h('button', { class: 'btn', onclick: () => go(`draw/${l.id}/p`) }, 'Follow on real paper')),

@@ -15,6 +15,7 @@ A free web app that teaches drawing with real objects, from a first straight lin
 | File | What it does |
 | --- | --- |
 | `index.html` | The whole app: lessons, drawing engine, styles and fonts |
+| `thumbs/` | Ready-made lesson pictures, so the home page loads fast |
 | `sw.js` | Lets the app open without internet |
 | `manifest.webmanifest` | Name and icon for the home screen |
 | `icon-180.png`, `icon-192.png`, `icon-512.png` | Icons |
@@ -33,6 +34,8 @@ Lessons are plain data inside `index.html`. Search for `lesson({ id: 'apple'` to
 - `ln(x1,y1,x2,y2)` straight line, `cv([x,y,x,y,...])` smooth curve, `el(cx,cy,rx,ry)` ellipse
 
 `clean: true` on a step fades the construction lines, the way you would erase them.
+
+A new lesson works without a picture in `thumbs/` (the app draws it live), but a 420 px `thumbs/LESSON-ID.webp` loads faster. If you change a picture, raise the version number in `sw.js`.
 
 ## Credits
 
